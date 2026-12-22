@@ -16,6 +16,18 @@ def all(request):
     print(Category_json_obj)
     return Response(Food_json_obj,Category_json_obj)
 
+@api_view("POST")
+def add_food(request):
+    data=Food.objects.all()
+    FoodSerializer_obj=FoodSerializer(data)
+    print(FoodSerializer_obj.is_valid())
+    if data:
+        return(FoodSerializer_obj.is_valid)
+    else:
+        return(FoodSerializer_obj.errors)
+
+    
+
 
 
 
