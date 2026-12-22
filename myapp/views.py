@@ -1,3 +1,24 @@
 from django.shortcuts import render
+from .serializer import CategorySerializer,FoodSerializer
+from .models import Category,Food
+from rest_framework.response import Response
+from rest_framework.decorators import api_view
+
+@api_view(["GET"])
+def all(request):
+    Food_obj=Food.objects.all()
+    Category_obj=Category.objects.all()
+    FoodSerializer_obj=FoodSerializer(Food_obj,many=True)
+    CategorySerializer_obj=CategorySerializer(Category_obj)
+    Food_json_obj=FoodSerializer_obj.data
+    Category_json_obj=CategorySerializer_obj.data
+    print(Food_json_obj)
+    print(Category_json_obj)
+
+
+
+
+
+
 
 # Create your views here.
