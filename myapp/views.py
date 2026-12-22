@@ -37,6 +37,15 @@ def update_food(request,id):
         return Response("Food updated")
     else:
         return Response(FoodSerializer_obj.errors)
+
+@api_view(["DELETE"])
+def delete_food(request,id):
+    data=request.objects.get(id=id)
+    print(data)
+    Food.delete()
+
+
+
  
 
 
