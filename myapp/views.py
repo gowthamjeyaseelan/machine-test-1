@@ -21,10 +21,16 @@ def add_food(request):
     data=Food.objects.all()
     FoodSerializer_obj=FoodSerializer(data)
     print(FoodSerializer_obj.is_valid())
-    if data:
-        return(FoodSerializer_obj.is_valid)
+    if FoodSerializer_obj.is_valid():
+        return Response("Food added")
     else:
-        return(FoodSerializer_obj.errors)
+        return Response(FoodSerializer_obj.errors)
+        
+
+
+    
+
+
 
     
 
