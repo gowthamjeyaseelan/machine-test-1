@@ -25,7 +25,19 @@ def add_food(request):
         return Response("Food added")
     else:
         return Response(FoodSerializer_obj.errors)
-        
+
+@api_view(["PUT"])
+def update_food(request,id):
+    data=Food.objects.get(id=id) 
+    print(data)   
+    Food_obj=Food() 
+    FoodSerializer_obj=FoodSerializer(Food_obj,partial=True,)
+    print(FoodSerializer_obj.is_valid())
+    if FoodSerializer_obj.is_valid():
+        return Response("Food updated")
+    else:
+        return Response(FoodSerializer_obj.errors)
+ 
 
 
     
