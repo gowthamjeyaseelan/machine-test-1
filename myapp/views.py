@@ -55,6 +55,17 @@ def add_category(request):
     else:
         return Response(CategorySerializer_obj.errors)
 
+@api_view(["POST"])
+def update_category(request,id):
+    Category_obj=Category.objects.get(id=id)
+    print(Category_obj)
+    CategorySerializer_obj=CategorySerializer(Category_obj,partial=True)
+    print(CategorySerializer_obj.is_valid())
+    if CategorySerializer_obj.is_valid():
+        return Response("Category updated")
+    else:
+        return Response(CategorySerializer_obj.errors)
+
     
 
 
