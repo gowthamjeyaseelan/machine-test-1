@@ -14,6 +14,8 @@ def all(request):
     Category_json_obj=CategorySerializer_obj.data
     print(Food_json_obj)
     print(Category_json_obj)
+    return Response(Food_json_obj,Category_json_obj)
+
 
 
 
